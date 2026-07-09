@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  /* Prevent body scroll when dashboard layout uses h-screen */
+  height: 100%;
+}
+
+body {
+    @apply font-body text-text-primary dark:text-background-light bg-background-light dark:bg-background-dark transition-colors duration-300;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display;
+}
+
+/* ── Global focus ring ───────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid theme('colors.primary.400');
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ── Scrollbar (subtle, matches the palette) ─────────────── */
+::-webkit-scrollbar          { width: 6px; height: 6px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: theme('colors.primary.200'); border-radius: 999px; }
+.dark ::-webkit-scrollbar-thumb { background: theme('colors.primary.800'); }
+
+/* ── Utility classes ─────────────────────────────────────── */
+.glass {
+    @apply bg-white/70 dark:bg-background-dark/70 backdrop-blur-xl
+           border border-neutral-200/50 dark:border-neutral-800/50;
+}
+
+/* Consistent centred, padded content wrapper for public pages */
+.container-app {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* ── Typography consistency ──────────────────────────────── */
+/* Page-level headings (h1 inside public pages) */
+.page-title {
+  @apply text-3xl sm:text-4xl font-display font-bold leading-tight;
+}
+
+/* Section headings inside cards / panels */
+.section-title {
+  @apply text-lg font-display font-semibold;
+}
+
+/* Muted helper text */
+.muted {
+  @apply text-sm text-text-primary/55 dark:text-background-light/55;
+}
+
+/* ── Reduced motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
